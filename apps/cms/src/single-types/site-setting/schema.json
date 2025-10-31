@@ -1,0 +1,12 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": { "singularName": "site-setting", "pluralName": "site-settings", "displayName": "Site Settings" },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "brand_primary": { "type": "string" },
+    "brand_secondary": { "type": "string" },
+    "default_og": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "footer_links": { "type": "json" }
+  }
+}

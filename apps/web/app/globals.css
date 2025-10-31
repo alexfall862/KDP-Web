@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: 14 165 233;     /* Tailwind sky-500 as RGB */
+  --color-secondary: 99 102 241;   /* indigo-500 */
+  --color-tertiary: 16 185 129;    /* emerald-500 */
+  --color-base: 255 255 255;
+  /* optional text & bg defaults that follow the primary */
+  --color-bg: 0 0 255;
+  --color-fg: 17 24 39;            /* gray-900 */
+}
+
+/* Your existing high-contrast toggle can override them */
+:root[data-theme="hc"] {
+    --color-primary: 0 0 0;
+    --color-secondary: 0 0 0;
+    --color-tertiary: 0 0 0;
+    --color-base: 0 0 0;
+  --color-bg: 255 255 255;
+  --color-fg: 0 0 0;
+}
+
+
+
+
+:root { --size-mult: 1; }
+html { font-size: calc(100% * var(--size-mult)); }
+:root[data-theme="hc"] { color-scheme: light; }
+:root[data-theme="hc"] :focus-visible { outline-color: currentColor; }
+:root[data-theme="hc"] body { background: #fff; color: #000; }
+
+/* System font stack per your spec */
+body { font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; }
+
+/* Basic focus styles */
+:focus { outline: 3px solid #0ea5e9; outline-offset: 2px; }
+
+/* Minimal prose extras (typography plugin handles most defaults) */
+.prose img { max-width: 100%; height: auto; }
+
+/* Screen-reader utility */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.focus\:not-sr-only:focus { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }

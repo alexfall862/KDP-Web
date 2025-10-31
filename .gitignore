@@ -1,0 +1,11 @@
+node_modules
+.docker
+.env
+.env.*
+.tmp
+.build
+.next
+.out
+.strapi
+uploads
+coverage

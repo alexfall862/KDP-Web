@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16
+    container_name: kdp_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kdp
+      POSTGRES_PASSWORD: kdp
+      POSTGRES_DB: kdp
+    ports:
+      - "5432:5432"
+    volumes:
+      - kdp_pgdata:/var/lib/postgresql/data
+
+  # (optional) pgAdmin UI at http://localhost:5050
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: kdp_pgadmin
+    depends_on:
+      - db
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    restart: unless-stopped
+
+volumes:
+  kdp_pgdata:
